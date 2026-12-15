@@ -16,6 +16,7 @@ export default function ProjectMedia({ media, sizes = "100vw" }: { media: Media;
         preload="metadata"
         className="absolute inset-0 w-full h-full object-cover"
         src={media.src}
+        poster={media.poster}
       />
     );
   }

@@ -15,7 +15,7 @@ export default function FinalCTA() {
       <Reveal className="relative mx-auto max-w-4xl px-6 text-center">
         <h2 className="text-5xl md:text-8xl text-metal">Let&apos;s build something unforgettable.</h2>
         <p className="mt-8 text-lg md:text-xl text-muted-foreground">
-          Branding, signage and software for businesses that won&apos;t settle for good enough.
+          
         </p>
         <div className="mt-12 flex flex-wrap justify-center gap-4">
           <ContactButton className={buttonVariants({ variant: "light", size: "lg" })}>Get in touch</ContactButton>

@@ -59,7 +59,8 @@ export default function AboutPage() {
             eyebrow="Leadership"
             title="The people you meet are the ones doing the work."
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Four cards: two per row on tablets, all four in one row on wide screens. */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {leaders.map((leader, idx) => (
               <Reveal key={leader.name} delay={idx * 100}>
                 <TiltCard max={5} className="p-8">

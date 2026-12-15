@@ -4,18 +4,20 @@ import ProjectMedia from "@/components/ProjectMedia";
 import { Container, Reveal, Section, SectionHeading } from "@/components/ui";
 import { projects } from "@/lib/content";
 
-/** Full-bleed project panels that stack on top of each other as you scroll. */
+/** Full-bleed project panels that stack on top of each other as you scroll, each titled by its service tags. */
 export default function Work() {
+  const shown = projects.slice(0, 4);
+
   return (
     <Section id="work" className="pb-0! md:pb-0!">
       <Container>
-        <SectionHeading eyebrow="Selected work" title="Built for the street, the screen and the stadium." />
+        <SectionHeading eyebrow="What we've done" title="Built for the street, the screen and the stadium." />
       </Container>
 
       <div className="mx-auto max-w-[1400px] px-3 md:px-6">
-        {projects.map((project, idx) => (
+        {shown.map((project, idx) => (
           <article
-            key={project.client}
+            key={idx}
             className="sticky mb-6 md:mb-10 bg-black h-[78svh] min-h-[520px] rounded-[28px] md:rounded-[36px] overflow-hidden border border-border shadow-[0_-30px_80px_rgba(0,0,0,0.6)]"
             style={{ top: `calc(5rem + ${idx * 1.25}rem)` }}
           >
@@ -24,14 +26,13 @@ export default function Work() {
 
             <div className="absolute inset-x-0 bottom-0 p-8 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-8">
               <div className="max-w-2xl">
-                <p className="eyebrow text-foreground/70 mb-4">
-                  {project.category} · {project.client}
-                </p>
-                <h3 className="text-3xl md:text-6xl text-foreground">{project.title}</h3>
-                <p className="mt-4 text-base md:text-lg text-foreground/70 max-w-xl">{project.excerpt}</p>
+                {/* Styled like the old tag line (teal, uppercase, wide letter-spacing), but bold and larger. */}
+                <h3 className="text-lg md:text-2xl font-bold uppercase tracking-[0.2em] text-primary leading-snug">
+                  {project.tags.join(" · ")}
+                </h3>
               </div>
               <span className="eyebrow text-foreground/50 shrink-0">
-                {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                {String(idx + 1).padStart(2, "0")} / {String(shown.length).padStart(2, "0")}
               </span>
             </div>
           </article>

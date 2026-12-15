@@ -4,7 +4,7 @@ import ProcessSteps from "./ProcessSteps";
 
 export function Stats({ className = "" }: { className?: string }) {
   return (
-    <dl className={`grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-6 ${className}`}>
+    <dl className={`grid grid-cols-2 gap-y-12 gap-x-6 ${className}`}>
       {stats.map((stat, idx) => (
         <Reveal key={stat.label} delay={idx * 80} className="flex flex-col-reverse text-center">
           <dt className="mt-3 text-sm text-muted-foreground">{stat.label}</dt>
