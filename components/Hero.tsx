@@ -17,10 +17,12 @@ const HEADLINE_OUT = 0.15;
 // Words shown in turn as the video plays, each visible between `from` and `to`.
 const FADE = 0.05;
 const BEATS = [
-  { word: "Design.", from: 0.18, to: 0.38 },
-  { word: "Signage.", from: 0.38, to: 0.58 },
-  { word: "Software.", from: 0.58, to: 0.78 },
-  { word: "Print.", from: 0.78, to: 1.2 },
+  { word: "Design.", from: 0.18, to: 0.34 },
+  { word: "Signage.", from: 0.34, to: 0.5 },
+  { word: "Software.", from: 0.5, to: 0.66 },
+  { word: "Print.", from: 0.66, to: 0.82 },
+  // The last word runs past 1 so it stays on screen at the end of the hero.
+  { word: "Logistics.", from: 0.82, to: 1.2 },
 ];
 
 export default function Hero() {
@@ -139,7 +141,7 @@ export default function Hero() {
         </div>
 
         {/* One discipline at a time while the video plays; the last one stays */}
-        <p className="sr-only">Design, signage, software and print.</p>
+        <p className="sr-only">Design, signage, software, print and logistics.</p>
         {BEATS.map(({ word, from, to }) => (
           <p
             key={word}

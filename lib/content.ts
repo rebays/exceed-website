@@ -15,10 +15,20 @@ export const navItems = [
 
 export type ServiceIcon = "brand" | "signage" | "wrap" | "software" | "print" | "fabrication";
 
-export const services: { title: string; desc: string; icon: ServiceIcon }[] = [
+/** An image or looping video that fills a panel; `null` shows a placeholder instead. */
+export type ProjectMedia =
+  | { type: "image"; src: string }
+  /** `poster` is a still from the video, shown until the video starts playing. */
+  | { type: "video"; src: string; poster?: string }
+  | null;
+
+/**
+ * `media` fills the service's panel; leave it out to show the brand glow and a large icon.
+ */
+export const services: { title: string; desc: string; icon: ServiceIcon; media?: ProjectMedia }[] = [
   {
     title: "Design & Branding",
-    desc: "Rebrands, social media and photography that give your identity one consistent voice.",
+    desc: "Identity, rebrands, social media and photography in one consistent voice.",
     icon: "brand",
   },
   {
@@ -28,12 +38,12 @@ export const services: { title: string; desc: string; icon: ServiceIcon }[] = [
   },
   {
     title: "Vehicle Wraps",
-    desc: "Fleet, vehicle and boat wraps, one-way vision and frosting for brands on the move.",
+    desc: "Fleet, vehicle and boat wraps, one-way vision and frosting.",
     icon: "wrap",
   },
   {
     title: "Software Development",
-    desc: "Custom web apps and enterprise systems built around how your business actually runs.",
+    desc: "Websites, custom apps and system integrations built around your business.",
     icon: "software",
   },
   {
@@ -48,42 +58,38 @@ export const services: { title: string; desc: string; icon: ServiceIcon }[] = [
   },
 ];
 
-export type ProjectMedia = { type: "video" | "image"; src: string } | null;
+/** Service tags used on project cards, in the order they're listed. */
+export type ServiceTag =
+  | "Branding"
+  | "Signage"
+  | "Wraps"
+  | "Print"
+  | "Fabrication"
+  | "Install"
+  | "Software"
+  | "Deployment";
 
+// Shown on the homepage (first four) and the Work page. `media: null` shows a neutral image slot
+// until a real photo is added to public/ and referenced here.
 export const projects: {
-  client: string;
-  category: string;
-  title: string;
-  excerpt: string;
+  /** Services used on the job, shown in bold as the card's main text. */
+  tags: ServiceTag[];
   media: ProjectMedia;
 }[] = [
   {
-    client: "Global Retail Co.",
-    category: "Rebranding & Signage",
-    title: "A complete corporate identity overhaul.",
-    excerpt:
-      "Full rebrand with high-resolution signage, storefront channel letters and WaveLight media displays.",
+    tags: ["Branding", "Signage"],
     media: { type: "image", src: "/hero-image.jpg" },
   },
   {
-    client: "TransNational Freight",
-    category: "Software Development",
-    title: "A logistics portal that moves at freight speed.",
-    excerpt: "A bespoke web application for real-time tracking that cut processing delays by 34%.",
+    tags: ["Software", "Deployment"],
     media: null,
   },
   {
-    client: "City Services Group",
-    category: "Vehicle Fleet Wraps",
-    title: "Five hundred vehicles. One brand.",
-    excerpt: "High-durability wraps designed, printed and installed across 500+ commercial vans and trucks.",
+    tags: ["Print", "Wraps"],
     media: { type: "video", src: "/videos/print-1.mp4" },
   },
   {
-    client: "Metro Sports Arena",
-    category: "Venue Branding",
-    title: "A stadium, lit up end to end.",
-    excerpt: "LED lightboxes, A-frames and stadium-wide one-way vision, delivered on a tight deadline.",
+    tags: ["Fabrication", "Install"],
     media: { type: "image", src: "/printer.jpg" },
   },
 ];
@@ -121,24 +127,60 @@ export const leaders = [
   { name: "Carlos Saliga", role: "Head of Global Operations", bio: "Keeps scope, timelines and fabrication running without drama." },
 ];
 
-export const tiers = [
-  {
-    name: "Project",
-    desc: "Defined work with a clear scope.",
-    features: ["Brand or signage", "One active workstream", "Milestone-based delivery"],
-  },
-  {
-    name: "Advanced",
-    desc: "Broader scope, deeper involvement.",
-    features: ["Brand, signage or software", "Direct senior access", "Priority scheduling"],
-    featured: true,
-  },
-  {
-    name: "Signature",
-    desc: "End-to-end execution for complex work.",
-    features: ["Full-scope design & fabrication", "Multiple workstreams", "Senior-led team"],
-  },
+export type ServiceTrack = "branding" | "software";
+
+export type Tier = {
+  name: string;
+  desc: string;
+  features: string[];
+  featured?: boolean;
+};
+
+/** Pricing toggle options, in display order. The first is the default. */
+export const serviceTracks: { id: ServiceTrack; label: string }[] = [
+  { id: "branding", label: "Brand & Signage" },
+  { id: "software", label: "Software Development" },
 ];
+
+// Each track lists the same tiers in the same order, so the cards stay put when the toggle switches.
+export const tiers: Record<ServiceTrack, Tier[]> = {
+  branding: [
+    {
+      name: "Project",
+      desc: "Defined work with a clear scope.",
+      features: ["Brand identity or signage", "One active workstream", "Milestone-based delivery"],
+    },
+    {
+      name: "Advanced",
+      desc: "Broader scope, deeper involvement.",
+      features: ["Brand, print & signage rollout", "Direct senior access", "Priority scheduling"],
+      featured: true,
+    },
+    {
+      name: "Signature",
+      desc: "End-to-end execution for complex work.",
+      features: ["Full-scope design & fabrication", "Multiple workstreams", "Senior-led team"],
+    },
+  ],
+  software: [
+    {
+      name: "Project",
+      desc: "High-performance websites & customer portals.",
+      features: ["Professional web development", "Single delivery track", "Milestone-based delivery"],
+    },
+    {
+      name: "Advanced",
+      desc: "Bespoke applications & connected workflows.",
+      features: ["Custom software & web apps", "System & data integrations", "Direct senior engineer access"],
+      featured: true,
+    },
+    {
+      name: "Signature",
+      desc: "End-to-end architecture & cloud rollout.",
+      features: ["Fintech & logistics systems", "Cloud-native AWS & Azure setup", "DevOps, support & SLA options"],
+    },
+  ],
+};
 
 export const faqs = [
   {
