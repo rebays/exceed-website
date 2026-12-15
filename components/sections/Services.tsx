@@ -14,7 +14,7 @@ const ICONS: Record<ServiceIcon, LucideIcon> = {
 };
 
 /**
- * What we do, as panels that stack while you scroll — the same layout and size as Selected Work.
+ * What we do, as panels that stack while you scroll — the same layout and size as "What we've done" (Work.tsx).
  * A service with `media` (lib/content.ts) fills its panel with that photo or video.
  * The Solutions page reuses it without the link back to itself.
  */
@@ -23,7 +23,7 @@ export default function Services({ showSolutionsLink = true }: { showSolutionsLi
     <Section id="services" className={showSolutionsLink ? "pb-0! md:pb-0!" : ""}>
       <Container>
         <SectionHeading
-          eyebrow="Services"
+          eyebrow="What we do"
           title="Build the brand. Then give it somewhere to live."
         />
       </Container>
@@ -40,7 +40,7 @@ export default function Services({ showSolutionsLink = true }: { showSolutionsLi
               {service.media ? (
                 <>
                   <ProjectMedia media={service.media} sizes="(min-width: 1400px) 1400px, 100vw" />
-                  {/* Same darkening as Selected Work, so the text stays readable over any photo. */}
+                  {/* Same darkening as the Work panels, so the text stays readable over any photo. */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10" />
                 </>
               ) : (

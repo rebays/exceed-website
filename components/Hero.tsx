@@ -106,9 +106,10 @@ export default function Hero() {
         <div aria-hidden className="absolute inset-0 bg-black/45" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
 
-        {/* Headline fades away as the print advances */}
+        {/* Headline fades away as the print advances.
+            On phones the bottom padding lifts it clear of the "Trusted by" logos. */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
+          className="absolute inset-0 flex flex-col items-center justify-center px-6 pb-40 md:pb-0 text-center pointer-events-none"
           style={{
             opacity: `calc(1 - var(--progress, 0) / ${HEADLINE_OUT})`,
             transform: "translateY(calc(var(--progress, 0) * -160px))",
@@ -118,7 +119,7 @@ export default function Hero() {
             Refuse to blend in.
           </h1>
           <p className="mt-6 max-w-xl text-lg md:text-xl text-foreground/75 animate-fade-up [animation-delay:500ms]">
-            Branding, signage, software and print for businesses in Honiara, all under one roof.
+            Branding, signage, software and print for everyone across the Solomon Islands and beyond — all under one roof.
           </p>
 
           <div className="absolute inset-x-0 bottom-20 [@media(max-height:720px)]:bottom-12 px-6 flex flex-col items-center gap-5 animate-fade-up [animation-delay:650ms]">

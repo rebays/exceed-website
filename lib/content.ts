@@ -108,9 +108,7 @@ export const heroClients = [
 
 export const stats = [
   { label: "Founded", value: "2022" },
-  { label: "Regional offices", value: "8" },
-  { label: "Enterprise clients", value: "150+" },
-  { label: "Industry awards", value: "24" },
+  { label: "Enterprise clients", value: "200+" },
 ];
 
 export const processSteps = [
@@ -123,6 +121,7 @@ export const processSteps = [
 
 export const leaders = [
   { name: "Simbi Jama", role: "Founder & CEO", bio: "15 years in enterprise strategy. The first and last eye on every project." },
+  { name: "Mikemachris Bentley", role: "General Manager", bio: "Pairs years of creative mastery with executive oversight across growth and delivery." },
   { name: "Bradon Tupiti", role: "Chief Technology Officer", bio: "Distributed systems and cloud architecture behind every software build." },
   { name: "Carlos Saliga", role: "Head of Global Operations", bio: "Keeps scope, timelines and fabrication running without drama." },
 ];

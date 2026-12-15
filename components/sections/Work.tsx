@@ -11,7 +11,7 @@ export default function Work() {
   return (
     <Section id="work" className="pb-0! md:pb-0!">
       <Container>
-        <SectionHeading eyebrow="Selected work" title="Built for the street, the screen and the stadium." />
+        <SectionHeading eyebrow="What we've done" title="Built for the street, the screen and the stadium." />
       </Container>
 
       <div className="mx-auto max-w-[1400px] px-3 md:px-6">
