@@ -15,8 +15,8 @@ export default function SolutionsPage() {
     <>
       <PageHero
         eyebrow="Solutions"
-        title="Everything your brand touches."
-        lead="Three practices, one team — so what you see on screen is exactly what gets built, printed and installed."
+        title="Built to work. Made to turn heads."
+        lead= "Some brands live in a pocket. Others light up a storefront. We build the ones that do both without skipping a beat."
       />
 
       <Section className="pt-0! md:pt-0!">
@@ -45,7 +45,7 @@ export default function SolutionsPage() {
         </Container>
       </Section>
 
-      <Services />
+      <Services showSolutionsLink={false} />
       <FinalCTA />
     </>
   );
