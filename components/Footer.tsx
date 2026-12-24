@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "./Logo";
 import { contact, navItems, partners, services } from "@/lib/content";
 
 export default function Footer() {
@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 pb-16">
           <div className="col-span-2 md:col-span-1 flex flex-col gap-5">
             <Link href="/" aria-label="Exceed home">
-              <Image src="/logo.png" alt="Exceed Enterprise Limited" width={98} height={28} className="h-7 w-auto" />
+              <Logo className="h-7" />
             </Link>
             <p className="text-muted-foreground leading-relaxed max-w-xs">
               Branding, signage and custom software from Honiara, Solomon Islands.
