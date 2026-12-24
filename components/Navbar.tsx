@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import ContactButton from "./ContactButton";
+import Logo from "./Logo";
 import { buttonVariants } from "@/components/ui";
 import { navItems } from "@/lib/content";
 
@@ -57,14 +57,7 @@ export default function Navbar() {
             className="flex items-center shrink-0"
             aria-label="Exceed home"
           >
-            <Image
-              src="/logo.png"
-              alt="Exceed Enterprise Limited"
-              width={84}
-              height={24}
-              priority
-              className="h-6 w-auto"
-            />
+            <Logo className="h-6" priority />
           </Link>
 
           <ul className="hidden md:flex items-center gap-10">
